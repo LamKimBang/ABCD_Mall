@@ -1,0 +1,98 @@
+﻿@{
+    Layout = "~/Areas/Customer/Views/Shared/_layout.cshtml";
+}
+<section class="home-section home-full-height photography-page" id="home">
+    <div class="hero-slider">
+        <ul class="slides">
+            <li class="bg-dark" style="background-image:url('@Url.Content("~/images/movie/banner/marvels-the-avenger-banner.png")');">
+                <div class="container">
+                    <div class="image-caption">
+                        <div class="font-alt caption-text">Marvel's The Avenger</div>
+                    </div>
+                </div>
+            </li>
+            <li class="bg-dark" style="background-image:url('@Url.Content("~/images/movie/banner/the-lord-of-the-rings-the-fellowship-of-the-ring-banner.png")');">
+                <div class="container">
+                    <div class="image-caption">
+                        <div class="font-alt caption-text">The Lord of the Rings: The Fellowship of the Ring</div>
+                    </div>
+                </div>
+            </li>
+            <li class="bg-dark" style="background-image:url('@Url.Content("~/images/movie/banner/the-godfather-banner.png")');">
+                <div class="container">
+                    <div class="image-caption">
+                        <div class="font-alt caption-text">The Godfather</div>
+                    </div>
+                </div>
+            </li>
+            <li class="bg-dark" style="background-image:url('@Url.Content("~/images/movie/banner/the-good-the-bad-and-the-ugly-banner.png")');">
+                <div class="container">
+                    <div class="image-caption">
+                        <div class="font-alt caption-text">The Good, the Bad and the Ugly</div>
+                    </div>
+                </div>
+            </li>
+            <li class="bg-dark" style="background-image:url('@Url.Content("~/images/movie/banner/the-exorcist-banner.png")');">
+                <div class="container">
+                    <div class="image-caption">
+                        <div class="font-alt caption-text">The Exorcist</div>
+                    </div>
+                </div>
+            </li>
+            <li class="bg-dark" style="background-image:url('@Url.Content("~/images/movie/banner/pulp-fiction-banner.png")');">
+                <div class="container">
+                    <div class="image-caption">
+                        <div class="font-alt caption-text">Pulp Fiction</div>
+                    </div>
+                </div>
+            </li>
+        </ul>
+    </div>
+</section>
+<div class="main">
+    <section class="module-small">
+        <div class="row">
+            <div class="col-sm-6 col-sm-offset-3">
+                <h2 class="module-title font-alt">Pick a Movie</h2>
+            </div>
+        </div>
+        <div class="container">
+            <form class="row">
+                <div class="col-sm-10 mb-sm-20">
+                    <select class="form-control" id="genreFilterInput">
+                        <option value="-1" selected="selected">All Genre</option>
+                        @foreach(var genre in ViewBag.genres)
+                        {
+                            <option value="@genre.GenreId">@genre.GenreName</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-sm-2">
+                    <button class="btn btn-block btn-round btn-g" id="genreFilterButton" type="button">Filter</button>
+                </div>
+            </form>
+        </div>
+    </section>
+    <hr class="divider-w">
+    <section class="module-small">
+        <div class="container">
+            <div class="row multi-columns-row" id="movieList">
+                @foreach(var movie in ViewBag.movies)
+                {
+                    <div class="col-sm-6 col-md-3 col-lg-3" style="height:500px">
+                        <div class="shop-item">
+                            <div class="shop-item-image">
+                                <img src="~/images/movie/poster/@movie.MoviePoster" alt="@movie.MovieName" style="aspect-ratio:71/105" />
+                                <div class="shop-item-detail"><a class="btn btn-round btn-b" asp-area="customer" asp-controller="movie" asp-action="details" asp-route-movieId="@movie.MovieId"><span class="icon-video"> More Details</span></a></div>
+                            </div>
+                            <h4 class="shop-item-title font-alt"><a href="#">@movie.MovieName</a></h4>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+</div>
+@section Scripts {
+    <script src="~/js/filter-movie-ajax.js"></script>
+}

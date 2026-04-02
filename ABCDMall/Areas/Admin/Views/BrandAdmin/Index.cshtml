@@ -1,0 +1,93 @@
+﻿@{
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Content Header (Page header) -->
+<section class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1>Simple Tables</h1>
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item"><a asp-area="admin" asp-controller="brand" asp-action="index">Home</a></li>
+                    <li class="breadcrumb-item active">Brand Table</li>
+                </ol>
+            </div>
+        </div>
+    </div><!-- /.container-fluid -->
+</section>
+
+<!-- Main content -->
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Brand Table</h3>
+                     
+                        <form method="get" asp-area="admin" asp-controller="brand" asp-action="searchbykeyword" class="card-tools">
+                            <div class="input-group input-group-sm" style="width: 150px;">
+                                <input type="text" name="keyword"  value="@ViewBag.keyword" class="form-control float-right" placeholder="Search">
+
+                                <div class="input-group-append">
+                                    <button type="submit" class="btn btn-default">
+                                        <i class="fas fa-search"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <!-- /.card-header -->
+                    <div class="card-body table-responsive p-0" >
+                        <table class="table table-head-fixed text-nowrap">
+                            <thead>
+                                <tr>
+                                    <th>Id</th>
+                                    <th>Name</th>
+                                    <th>Description</th>
+                                    <th>Brand Type Name</th>
+                                    <th>Image</th>
+                                    <th>Floor Number</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var brand in ViewBag.brands)
+                                {
+                                    <tr>
+                                        <td>@brand.BrandId</td>
+                                        <td>@brand.BrandName</td>
+                                        <td style="word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+                                            @brand.BrandDescription
+                                        </td>
+                                        <td>@brand.BrandType.BrandTypeName</td>
+                                        <td>
+                                            <img src="~/assets/images/brands/@brand.BrandImage" width="80" height="80" />
+                                        </td>
+                                        <td>@brand.Floor.FloorName</td>
+                                        <td>
+                                            <a asp-area="admin" asp-controller="brand" asp-action="details" asp-route-id="@brand.BrandId">Details</a>
+                                        </td>
+                                        <td>
+                                            <a asp-area="admin" asp-controller="brand" asp-action="delete" asp-route-id="@brand.BrandId"
+                                               onclick="return confirm('Are you sure?')">Delete</a>
+                                        </td>
+                                        <td>
+                                            <a asp-area="admin" asp-controller="brand" asp-action="edit" asp-route-id="@brand.BrandId">Edit</a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- /.card-body -->
+                </div>
+                <!-- /.card -->
+            </div>
+        </div>
+        <!-- /.row -->  
+    </div><!-- /.container-fluid -->
+</section>
+<!-- /.content -->

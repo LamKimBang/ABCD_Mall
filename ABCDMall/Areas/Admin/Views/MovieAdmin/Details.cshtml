@@ -1,0 +1,83 @@
+﻿@{
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+@inject ABCDMall.Services.BrandTypeService brandTypeService
+@inject ABCDMall.Services.FloorService floorService
+@inject ABCDMall.Services.ProductService productService
+<div class="main">
+    <section class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6 mb-sm-40">
+                    <h1>General Form</h1>
+                </div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a asp-area="admin" asp-controller="movie" asp-action="index">Home</a></li>
+                        <li class="breadcrumb-item active">Movie Table</li>
+                    </ol>
+                </div>
+            </div>
+        </div><!-- /.container-fluid -->
+    </section>
+    <section class="module">
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-6">
+                    <a class="gallery"> <img src="~/assets/images/brands/@ViewBag.brand.BrandImage"  width="350" height="350"/></a>
+                </div>
+                <div class="col-sm-6">
+
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <h1 class="product-title font-alt">@ViewBag.brand.BrandName</h1>
+                        </div>
+                    </div>
+
+                    <div class="row mb-20">
+                        <div class="col-sm-12">
+                            <div class="product_meta">
+                                Categories: @ViewBag.brand.BrandType.BrandTypeName
+                                <br />
+                                Floor: @ViewBag.brand.Floor.FloorName
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-20">
+                        <div class="col-sm-12">
+                            <div class="description">
+                                <p>@ViewBag.brand.BrandDescription</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    <hr class="divider-w">
+    <section class="module-small">
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-6 col-sm-offset-3">
+                    <h2 class="module-title font-alt">Related Products</h2>
+                </div>
+            </div>
+            <div class="row multi-columns-row">
+                @foreach (var product in productService.findByBrandId(@ViewBag.brand.BrandId)) {
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <div class="shop-item">
+                            <div class="shop-item-image">
+                                <img src="~/assets/images/products/@product.ProductImage" width="80" height="80" />
+                            </div>
+                            <h4 class="shop-item-title font-alt">@product.ProductName</h4>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+    </section>
+    <hr class="divider-w">

@@ -1,0 +1,104 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<section class="home-section home-full-height photography-page" id="home">
+    <div class="hero-slider">
+        <ul class="slides">
+            <li class="bg-dark" style="background-image:url('@Url.Content("~/assets/images/photography/a.png")');">
+                <div class="container">
+                    <div class="image-caption">
+                        <div class="font-alt caption-text"></div>
+                    </div>
+                </div>
+            </li>
+
+            <li class="bg-dark" style="background-image:url('@Url.Content("~/assets/images/photography/b.png")');">
+                <div class="container">
+                    <div class="image-caption">
+                        <div class="font-alt caption-text"></div>
+                    </div>
+                </div>
+            </li>
+            <li class="bg-dark" style="background-image:url('@Url.Content("~/assets/images/photography/c.png")');">
+                <div class="container">
+                    <div class="image-caption">
+                        <div class="font-alt caption-text"></div>
+                    </div>
+                </div>
+            </li>
+            <li class="bg-dark" style="background-image:url('@Url.Content("~/assets/images/photography/d.png")');">
+                <div class="container">
+                    <div class="image-caption">
+                        <div class="font-alt caption-text"></div>
+                    </div>
+                </div>
+            </li>
+            <li class="bg-dark" style="background-image:url('@Url.Content("~/assets/images/photography/e.png")');">
+                <div class="container">
+                    <div class="image-caption">
+                        <div class="font-alt caption-text"></div>
+                    </div>
+                </div>
+            </li>
+
+
+          
+        </ul>
+    </div>
+</section>
+<div class="main">
+    <section class="module-medium">
+        <div class="container">
+            <ul class="works-grid works-grid-gut works-hover-d" id="works-grid">
+                <li class="work-item">
+                    <a asp-controller="brand" asp-action="index" asp-route-id ="1">
+                        <div class="work-image"><img src="~/assets/images/photography/groundfloor.png" alt="Portfolio Item" /></div>
+                        <div class="work-caption font-alt">
+                            <h3 class="work-title">Ground Floor</h3>
+                       
+                        </div>
+                    </a>
+                </li>
+                <li class="work-item">
+                    <a asp-controller="brand" asp-action="index" asp-route-id="2">
+                        <div class="work-image"><img src="~/assets/images/photography/floor1.png" alt="Portfolio Item" /></div>
+                        <div class="work-caption font-alt">
+                            <h3 class="work-title">Floor 1</h3>
+                        
+                        </div>
+                    </a>
+                </li>
+                <li class="work-item">
+                    <a asp-controller="brand" asp-action="index" asp-route-id="3">
+                        <div class="work-image"><img src="~/assets/images/photography/floor2.png" alt="Portfolio Item" /></div>
+                        <div class="work-caption font-alt">
+                            <h3 class="work-title">Floor 2</h3>
+                           
+                        </div>
+                    </a>
+                </li>
+                <li class="work-item">
+                    <a asp-controller="brand" asp-action="index" asp-route-id="4">
+                        <div class="work-image"><img src="~/assets/images/photography/floor3.png" alt="Portfolio Item" /></div>
+                        <div class="work-caption font-alt">
+                            <h3 class="work-title">Floor 3</h3>
+                         
+                        </div>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </section>
+    <section class="module module-video bg-dark-30" data-background="" style="background-image:url('@Url.Content("~/images/ui/banner/abcd-cinema-banner.jpg")');">
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-6 col-sm-offset-3">
+                    <h2 class="module-title font-alt mb-0"><a asp-area="customer" asp-controller="movie" asp-action="index">Visit the cinema.</a></h2>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr class="divider-d">
+
+</div>

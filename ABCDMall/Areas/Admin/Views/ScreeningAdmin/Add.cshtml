@@ -1,0 +1,104 @@
+﻿@{
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+@model ABCDMall.Models.Screening
+@TempData["Msg"]
+<!-- Content Header (Page header) -->
+<section class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1>General Form</h1>
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item"><a asp-area="admin" asp-controller="screening" asp-action="index">Home</a></li>
+                    <li class="breadcrumb-item active">Screening Table</li>
+                </ol>
+            </div>
+        </div>
+    </div><!-- /.container-fluid -->
+</section>
+
+<!-- Main content -->
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <!-- left column -->
+            <div class="col-md-6">
+                <!-- general form elements -->
+                <div class="card card-primary">
+                    <div class="card-header">
+                        <h3 class="card-title">Add Brand</h3>
+                    </div>
+                    <!-- /.card-header -->
+                    <!-- form start -->
+                    <form method="post" asp-area="admin" asp-controller="screening" asp-action="add" enctype="multipart/form-data">
+                        <div class="card-body">
+
+                            <div class="form-group">
+                                <label>Movie</label>
+                                <select asp-for="MovieId" class="form-control" required>
+                                    <option value="">-- Select movie --</option>
+                                    @foreach (var movie in ViewBag.movies)
+                                    {
+                                        <option value="@movie.MovieId">@movie.MovieName</option>
+                                    }
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label> Screening Price </label>
+                                <input type="number" class="form-control" asp-for="ScreeningPrice" placeholder="Screening Price">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Cinema room</label>
+                                <select asp-for="RoomId" class="form-control" required>
+                                    <option value="">-- Select Room --</option>
+                                    @foreach (var room in ViewBag.rooms)
+                                    {
+                                        <option value="@room.RoomId">@room.RoomNumber</option>
+                                    }
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Screening Time</label>
+                                <input type="datetime" class="form-control" asp-for="ScreeningTime" value="@Model.ScreeningTime.ToString("yyyy/MM/dd T HH:mm")"
+                                       required>
+                                <span asp-validation-for="ScreeningTime" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="card-footer">
+                            <button type="submit" class="btn btn-primary">Submit</button>
+                        </div>
+                    </form>
+                </div>
+            </div> 
+        </div>
+        <!-- /.row -->
+    </div><!-- /.container-fluid -->
+</section>
+<!-- /.content -->
+@section Scripts {
+
+    <!-- Hoặc nếu muốn chỉ định rõ đường dẫn -->
+    <partial name="~/Areas/Admin/Views/ScreeningAdmin/_ValidationScriptsPartial.cshtml" />
+        
+    <script>
+        $(document).ready(function () {
+            $('form').submit(function (e) {
+                // Kiểm tra thời gian không trong quá khứ
+                var screeningTime = new Date($('#ScreeningTime').val());
+                if (screeningTime < new Date()) {
+                    alert('Không thể tạo suất chiếu trong quá khứ');
+                    e.preventDefault();
+                    return false;
+                }
+                return true;
+            });
+        });
+    </script>
+}

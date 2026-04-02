@@ -1,0 +1,78 @@
+﻿@{
+    Layout = "~/Areas/Customer/Views/Shared/_layout.cshtml";
+}
+<div class="main">
+    <section class="module">
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-6 mb-sm-40">
+                    <a class="gallery" href="~/images/movie/poster/@ViewBag.movie.MoviePoster"><img src="~/images/movie/poster/@ViewBag.movie.MoviePoster" alt="@ViewBag.movie.MovieName" style="aspect-ratio:455/600" /></a>
+                </div>
+                <div class="col-sm-6">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <h1 class="product-title font-alt">@ViewBag.movie.MovieName</h1>
+                        </div>
+                    </div>
+                    <div class="row mb-20">
+                        <div class="col-sm-12">
+                            <div class="description">
+                                <p>@ViewBag.movie.MoviePremise</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mb-20">
+                        <div class="col-sm-12">
+                            <div class="description">
+                                <p>Genre: @ViewBag.movie.Genre.GenreName</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mb-20">
+                        <div class="col-sm-12">
+                            <div class="description">
+                                <p>Running time: @ViewBag.movie.MovieDuration.ToString("hh\\:mm\\:ss")</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <hr class="divider-w">
+    <section class="module-small">
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-8 col-sm-offset-2">
+                    <h4 class="font-alt mb-0">Screenings</h4>
+                    <hr class="divider-w mt-10 mb-20">
+                    <div class="panel-group" id="accordion">
+                        @foreach(var room in ViewBag.rooms)
+                        {
+                            <div class="panel panel-default">
+                                <div class="panel-heading">
+                                    <h4 class="panel-title font-alt"><a class="collapsed" data-toggle="collapse" data-parent="#accordion" href="#@room.RoomId">Room @room.RoomNumber</a></h4>
+                                </div>
+                                <div class="panel-collapse collapse" id="@room.RoomId">
+                                    <div class="panel-body">
+                                        <p class="btn-list">
+                                            @foreach(var screening in ViewBag.screenings)
+                                            {
+                                                @if(room.RoomId == screening.RoomId)
+                                                {
+                                                    <a asp-area="customer" asp-controller="room" asp-action="index" asp-route-screeningId="@screening.ScreeningId" asp-route-roomId="@room.RoomId" class="btn btn-border-d btn-circle">@screening.ScreeningTime.ToString("dd/MM/yyyy HH:mm:ss")</a>
+                                                    @:&nbsp;
+                                                }
+                                            }
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <hr class="divider-w">
+</div>

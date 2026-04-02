@@ -1,0 +1,61 @@
+﻿@{
+    Layout = "~/Areas/Customer/Views/Shared/_layout.cshtml";
+}
+@* style="background-image:url('/assets-2/images/room-background.jpg');" *@
+<div class="room">
+
+    <!-- Background Image -->
+    <div class="background"></div>
+
+    <!-- Main Content room-container -->
+    <div class="room-container">
+        <h1>Room @ViewBag.room.RoomNumber</h1>
+
+        <!-- Screen Section -->
+        <div class="screen">
+            <span>SCREEN</span>
+        </div>
+
+        <!-- Seat Layout -->
+        <div class="seat-grid">
+            @foreach (var row in ViewBag.rows)
+            {
+                <div class="room-row">
+                    @foreach (var seat in ViewBag.seats)
+                    {
+                        @if (seat.SeatRow == row.ToString())
+                        {
+                            @if (ViewBag.bookedSeatIds.Contains(seat.SeatId))
+                            {
+                                <button class="seat unavailable" data-id="@seat.SeatId" data-price="@ViewBag.screening.ScreeningPrice">@seat.SeatRow@seat.SeatNumber</button>
+                            }
+                            else
+                            {
+                                <button class="seat" data-id="@seat.SeatId" data-price="@ViewBag.screening.ScreeningPrice">@seat.SeatRow@seat.SeatNumber</button>
+                            }
+                        }
+                    }
+                </div>
+            }
+        </div>
+
+        <!-- Seat Legend -->
+        <div class="legend">
+            <div class="legend-item"><div class="seat static-available"></div><span>Available Seat</span></div>
+            <div class="legend-item"><div class="seat static-selected"></div><span>Selected Seat</span></div>
+            <div class="legend-item"><div class="seat static-unavailable"></div><span>Unavailable Seat</span></div>
+        </div>
+
+        <!-- Summary Section -->
+        <div class="summary">
+            <p><span id="count">0</span> seat(s) selected</p>
+            <p>Total Price: $<span id="total">0</span></p>
+            <br>
+            <a class="room-btn" asp-area="customer" asp-controller="room" asp-action="checkout" asp-route-screeningId="@ViewBag.screening.ScreeningId" asp-route-roomId="@ViewBag.room.RoomId">Proceed</a>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script src="~/assets-2/js/script.js"></script>
+    <script src="~/js/select-seat-ajax.js"></script>
+}

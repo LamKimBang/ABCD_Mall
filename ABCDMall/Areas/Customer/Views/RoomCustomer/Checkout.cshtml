@@ -1,0 +1,95 @@
+﻿@{
+    Layout = "~/Areas/Customer/Views/Shared/_layout.cshtml";
+}
+<section class="module">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-6 col-sm-offset-3">
+                <h1 class="module-title font-alt">Checkout</h1>
+            </div>
+        </div>
+        <hr class="divider-w pt-20">
+        <div class="row">
+            <div class="col-sm-4 col-sm-offset-4">
+                <h4 class="font-alt">@ViewBag.screening.Movie.MovieName</h4>
+                <h4 class="font-alt">Room @ViewBag.room.RoomNumber - @ViewBag.screening.ScreeningTime.ToString("dd/MM/yyyy HH:mm:ss")</h4>
+                <table class="table table-striped table-border checkout-table">
+                    <colgroup>
+                        <col style="width: 50%;" />
+                        <col style="width: 50%;" />
+                    </colgroup>
+                    <tbody>
+                        <tr>
+                            <th>Seat Number</th>
+                            <th>Seat Row</th>
+                        </tr>
+                        @if (ViewBag.selectedSeats != null)
+                        {
+                            @foreach (var selectedSeat in ViewBag.selectedSeats)
+                            {
+                                <tr>
+                                    <td>
+                                        <h5 class="product-title font-alt">@selectedSeat.SeatNumber</h5>
+                                    </td>
+                                    <td>
+                                        <h5 class="product-title font-alt">@selectedSeat.SeatRow</h5>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-4 col-sm-offset-4">
+                <div class="form-group">
+                    <a asp-area="customer" asp-controller="room" asp-action="index" asp-route-screeningId="@ViewBag.screening.ScreeningId" asp-route-roomId="@ViewBag.room.RoomId" class="btn btn-block btn-round btn-d pull-right" type="button" style="margin-bottom: 20px;">Choose your seat again</a>
+                </div>
+            </div>
+        </div>
+        <hr class="divider-w">
+        <div class="row mt-70">
+            <div class="col-sm-6 col-sm-offset-3">
+                <div class="shop-Cart-totalbox">
+                    <h4 class="font-alt">Cart Totals</h4>
+                    <table class="table table-striped table-border checkout-table">
+                        <tbody>
+                            <tr>
+                                <th>Total :</th>
+                                <td>$@String.Format("{0:F2}", ViewBag.totalPrice)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    @if (ViewBag.selectedSeats != null)
+                    {
+                        <form method="post" action="@ViewBag.PostUrl">
+                            <input type="hidden" name="upload" value="1" />
+                            <input type="hidden" name="return" value="@ViewBag.ReturnUrl" />
+                            <input type="hidden" name="cmd" value="_cart" />
+                            <input type="hidden" name="business" value="@ViewBag.Business" />
+                            <input type="hidden" name="custom" value="@(ViewBag.screening.ScreeningId + "|" + string.Join(",", ViewBag.selectedSeatIds))" />
+
+                            @{
+                                int index = 1;
+                            }
+
+                            @foreach (var seat in ViewBag.selectedSeats)
+                            {
+                                <input type="hidden" name="item_number_@index" value="@seat.SeatId" />
+                                <input type="hidden" name="item_name_@index" value="@ViewBag.screening.Movie.MovieName - Room @ViewBag.room.RoomNumber - Seat @seat.SeatRow@seat.SeatNumber - At @ViewBag.screening.ScreeningTime.ToString("dd/MM/yyyy HH:mm:ss")" />
+                                <input type="hidden" name="amount_@index" value="@ViewBag.screening.ScreeningPrice.ToString("F2")" />
+                                index++;
+                            }
+                            <button class="btn btn-lg btn-block btn-round btn-d" type="submit">Checkout</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <button class="btn btn-lg btn-block btn-round btn-d" type="submit">Checkout</button>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
